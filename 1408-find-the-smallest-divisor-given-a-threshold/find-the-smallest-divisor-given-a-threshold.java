@@ -1,32 +1,32 @@
 class Solution {
-    public int helper(int[] nums, int d){
+    public int helper(int[] nums , int div){
         int sum=0;
         for(int num:nums){
-            sum+= (num+d-1)/d;
+            if(num<=div){
+                sum+=1;
+            }else{
+                sum+= Math.ceil((double) num/div);
+            }
         }
         return sum;
     }
     public int smallestDivisor(int[] nums, int threshold) {
-        int n= nums.length;
-        int low=1;
-        int maxi=-1;
-        for(int num: nums){
-            maxi= Math.max(maxi,num);
+        int l= 1;
+        int r= 0;
+        for(int n: nums){
+            r=Math.max(r,n);
         }
-
-        int high= maxi;
-        int ans= maxi;
-        while(low<=high){
-            int mid=(low+high)/2;
-            int currSum= helper(nums, mid);
-
-            if(currSum<= threshold){
-                ans=mid;
-                high=mid-1;
+        int res=0;
+        while(l<=r){
+            int mid=(l+r)/2;
+            int divisorSUM= helper(nums, mid);
+            if(divisorSUM<=threshold){
+                res=mid;
+                r=mid-1;
             }else{
-                low=mid+1;
+                l=mid+1;
             }
         }
-        return ans;
+        return res;
     }
 }
