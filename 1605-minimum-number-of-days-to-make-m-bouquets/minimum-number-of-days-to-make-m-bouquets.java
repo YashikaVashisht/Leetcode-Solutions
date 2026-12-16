@@ -1,29 +1,30 @@
 class Solution {
     public boolean helper(int[] bloomDay, int m, int k, int day){
         int count=0;
-        for(int d:bloomDay){
-            if(d<=day){//checking if the flower bloomed or not 
-                count++; //adjacent flower added
-                if(count==k){
-                    m--; //baout made
-                    count=0;// start counting for the next bouquet
-                    if (m == 0)
-                    return true;
+        for(int i=0;i<bloomDay.length;i++){
+            if(bloomDay[i] <= day){
+                count++;
+                if(count==k){//one boquet made
+                    m--;
+                    count=0;//reseting
+                    if(m==0) return true;
                 }
             }else{
-                //break adjacent
                 count=0;
             }
         }
-      
         return false;
     }
     public int minDays(int[] bloomDay, int m, int k) {
+        int n = bloomDay.length;
+
+        if(m*k > n) return -1; 
+        // even all flowers  are bloom, the count of flower is less then req
         int mini=Integer.MAX_VALUE;
         int maxi=-1;
         for(int i: bloomDay){
             maxi= Math.max(maxi,i);
-            mini= Math.min(mini, i);
+           mini= Math.min(mini, i);
         }
 
         int l= mini;
@@ -31,8 +32,7 @@ class Solution {
         int ans=-1;
         while(l<=r){
             int mid= (l+r)/2;
-            boolean possible= helper(bloomDay, m , k , mid);
-            if(possible==true){
+            if(helper(bloomDay,m,k,mid)){
                 ans= mid;
                 r=mid-1;
             }else{
@@ -40,6 +40,5 @@ class Solution {
             }
         }
         return ans;
-
     }
 }
