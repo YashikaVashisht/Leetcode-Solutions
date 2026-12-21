@@ -1,25 +1,26 @@
 class Solution {
     public List<Integer> partitionLabels(String s) {
-        int[] last= new int[26];
-        int n= s.length();
-        //last occur of every ch
-        for(int i = 0; i < n; i++) {
-            last[s.charAt(i) - 'a'] = i;
-        }
-
-        List<Integer> list= new ArrayList<>();
-        int l=0;
-        int r=0;
-        for(int i=0;i<n;i++){
-            int ch= s.charAt(i);
-            r= Math.max(r, last[ch-'a']); //fiidning the maxium point till the partion go 
-
-            if(i==r){
-                list.add(r-l+1);
-                l=i+1;
-                
+        int n = s.length();
+        List<Integer> res= new ArrayList<>();
+        HashMap<Character, Integer> hm = new HashMap<>();
+        for(int i=n-1;i>=0;i--){
+            char ch = s.charAt(i);
+            if(!hm.containsKey(ch)){
+                hm.put(ch,i);
             }
         }
-        return list;
+
+        int i=0;
+        while(i<n){
+            int end = hm.get(s.charAt(i));
+            int j=i;
+            while(j<end){
+                end= Math.max(end, hm.get(s.charAt(j)));
+                j++;
+            }
+            res.add(j-i+1);
+            i=end+1;
+        }
+        return res;
     }
 }
